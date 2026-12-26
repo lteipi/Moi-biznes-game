@@ -60,7 +60,8 @@ d.textContent = 'Ошибка игры (пришлите скриншот): ' + 
 }
 window.addEventListener('error', e=>showCrash(e.message + ' (строка ' + e.lineno + ')'));
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://unpkg.com/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script>
 const F=Math.floor,R=Math.random,M100=v=>Math.min(100,v);const $=id=>document.getElementById(id);const L=c=>new THREE.MeshLambertMaterial({color:c});const noMoney=()=>showMsg('Недостаточно денег!');if(!window.THREE)showCrash("не загрузилась 3D-библиотека, проверьте интернет");function enforceLandscape(){const isPortrait=window.innerHeight>window.innerWidth;const overlay=$('rotateOverlay');overlay.style.display=(isPortrait&&window.innerWidth<900)?'flex':'none';}
 window.addEventListener('resize',()=>{enforceLandscape();onResize();});window.addEventListener('orientationchange',()=>{setTimeout(()=>{enforceLandscape();onResize();},300);});enforceLandscape();let audioCtx=null;function initAudio(){if(audioCtx)return;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}
